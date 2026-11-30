@@ -148,7 +148,6 @@ function Navbar() {
 
   const onBtnDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     wasDragged.current = false;
-    e.currentTarget.setPointerCapture(e.pointerId);
     btnDrag.current = {
       startX: e.clientX,
       startLeft: e.currentTarget.getBoundingClientRect().left,
@@ -160,9 +159,14 @@ function Navbar() {
     const d = btnDrag.current;
     if (!d) return;
     const dx = e.clientX - d.startX;
-    if (!d.moved && Math.abs(dx) < 10) return;   // fingers jitter, so allow 10px for a tap
-    d.moved = true;
-    wasDragged.current = true;
+
+    if (!d.moved) {
+      if (Math.abs(dx) < 10) return;          // still a tap
+      d.moved = true;
+      wasDragged.current = true;
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}   // only capture once it's a real drag
+    }
+
     setDragX(Math.min(window.innerWidth - BTN, Math.max(0, d.startLeft + dx)));
   };
 
