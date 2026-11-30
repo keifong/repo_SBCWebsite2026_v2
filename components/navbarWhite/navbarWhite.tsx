@@ -3,35 +3,36 @@
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";            // NEW
-import styles from "./navbarWhite.module.css";
+import styles from "./navbar.module.css";
 import Image from "next/image";
 
-const DRAWER_W = 130;   // NEW: keep in sync with .drawer width in the CSS
-const EDGE = 40;        // NEW: swipe must start this close to the left edge
-const BTN = 44;   // button size in px
-const PAD = 12;   // gap from the screen edge
+const DRAWER_W = 130;
+const EDGE = 60;
+const BTN = 44;
+const PAD = 12;
 
 function Navbar() {
   const [navOpacity, setNavOpacity] = useState(0);
   const [showFellowship, setShowFellowship] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
 
-  // NEW: drawer state
+  // drawer state
   const [open, setOpen] = useState(false);
-  const [offset, setOffset] = useState<number | null>(null); // live position while dragging
+  const [offset, setOffset] = useState<number | null>(null);
   const [fellowOpen, setFellowOpen] = useState(false);
   const pathname = usePathname();
   const openRef = useRef(false);
-  const drag = useRef<{ x: number; y: number; base: number; active: boolean } | null>(null);
+  const drag = useRef<{ x: number; y: number; base: number; active: boolean; t0: number } | null>(null);
   const live = useRef(0);
   openRef.current = open;
 
   const [side, setSide] = useState<"left" | "right">("left");
-  const [dragX, setDragX] = useState<number | null>(null); // button's live left position while dragging
+  const [dragX, setDragX] = useState<number | null>(null);
   const sideRef = useRef<"left" | "right">("left");
   const btnRef = useRef<HTMLButtonElement>(null);
   const btnDrag = useRef<{ startX: number; startLeft: number; moved: boolean } | null>(null);
   sideRef.current = side;
+  const wasDragged = useRef(false);
 
   const lastScrollY = useRef(0);
 
@@ -68,16 +69,25 @@ function Navbar() {
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
 
+    // tell the browser the page only pans vertically, so it stops hijacking horizontal swipes
+    const applyTouchAction = () => {
+      const v = mq.matches ? "pan-y pinch-zoom" : "";
+      document.documentElement.style.touchAction = v;
+      document.body.style.touchAction = v;
+    };
+    applyTouchAction();
+    mq.addEventListener("change", applyTouchAction);
+
     const onStart = (e: TouchEvent) => {
       if (!mq.matches) return;
-      if (btnRef.current?.contains(e.target as Node)) return;   // button has its own drag
+      if (btnRef.current?.contains(e.target as Node)) return;   // the button has its own drag
       const t = e.touches[0];
       const atEdge =
         sideRef.current === "left" ? t.clientX <= EDGE : t.clientX >= window.innerWidth - EDGE;
       if (!openRef.current && atEdge) {
-        drag.current = { x: t.clientX, y: t.clientY, base: -DRAWER_W, active: false };
+        drag.current = { x: t.clientX, y: t.clientY, base: -DRAWER_W, active: false, t0: Date.now() };
       } else if (openRef.current) {
-        drag.current = { x: t.clientX, y: t.clientY, base: 0, active: false };
+        drag.current = { x: t.clientX, y: t.clientY, base: 0, active: false, t0: Date.now() };
       }
     };
 
@@ -85,12 +95,13 @@ function Navbar() {
       const d = drag.current;
       if (!d) return;
       const t = e.touches[0];
-      const dir = sideRef.current === "left" ? 1 : -1;   // flips the swipe direction on the right
+      const dir = sideRef.current === "left" ? 1 : -1;
       const dx = (t.clientX - d.x) * dir;
       const dy = t.clientY - d.y;
 
       if (!d.active) {
-        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { drag.current = null; return; }
+        // only give up if the gesture is clearly vertical (tolerates a diagonal drift)
+        if (Math.abs(dy) > Math.abs(dx) * 1.5 && Math.abs(dy) > 10) { drag.current = null; return; }
         if (Math.abs(dx) > 8) d.active = true;
         else return;
       }
@@ -102,7 +113,10 @@ function Navbar() {
       const d = drag.current;
       drag.current = null;
       if (!d || !d.active) { setOffset(null); return; }
-      setOpen(live.current > -DRAWER_W / 2);
+
+      const delta = live.current - d.base;                       // positive = moved toward open
+      const fast = Date.now() - d.t0 < 300 && Math.abs(delta) > 30;   // a quick flick counts
+      setOpen(fast ? delta > 0 : live.current > -DRAWER_W / 2);
       setOffset(null);
     };
 
@@ -111,6 +125,9 @@ function Navbar() {
     document.addEventListener("touchend", onEnd);
     document.addEventListener("touchcancel", onEnd);
     return () => {
+      mq.removeEventListener("change", applyTouchAction);
+      document.documentElement.style.touchAction = "";
+      document.body.style.touchAction = "";
       document.removeEventListener("touchstart", onStart);
       document.removeEventListener("touchmove", onMove);
       document.removeEventListener("touchend", onEnd);
@@ -130,7 +147,7 @@ function Navbar() {
   const progress = 1 + x / DRAWER_W; // 0 = closed, 1 = open
 
   const onBtnDown = (e: React.PointerEvent<HTMLButtonElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId);
+    wasDragged.current = false;
     btnDrag.current = {
       startX: e.clientX,
       startLeft: e.currentTarget.getBoundingClientRect().left,
@@ -142,16 +159,21 @@ function Navbar() {
     const d = btnDrag.current;
     if (!d) return;
     const dx = e.clientX - d.startX;
-    if (!d.moved && Math.abs(dx) < 6) return;   // small wiggles still count as a tap
-    d.moved = true;
+
+    if (!d.moved) {
+      if (Math.abs(dx) < 10) return;          // still a tap
+      d.moved = true;
+      wasDragged.current = true;
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}   // only capture once it's a real drag
+    }
+
     setDragX(Math.min(window.innerWidth - BTN, Math.max(0, d.startLeft + dx)));
   };
 
   const onBtnUp = () => {
     const d = btnDrag.current;
     btnDrag.current = null;
-    if (!d) return;
-    if (!d.moved) { setOpen(true); return; }     // it was a tap
+    if (!d || !d.moved) return;   // a plain tap is handled by onClick
     const centre = (dragX ?? d.startLeft) + BTN / 2;
     const next = centre > window.innerWidth / 2 ? "right" : "left";
     setSide(next);
@@ -176,7 +198,10 @@ function Navbar() {
           onPointerMove={onBtnMove}
           onPointerUp={onBtnUp}
           onPointerCancel={onBtnUp}
-          onClick={(e) => { if (e.detail === 0) setOpen(true); }}  /* keyboard Enter/Space only */
+          onClick={() => {
+            if (wasDragged.current) { wasDragged.current = false; return; }   // ignore the click that ends a drag
+            setOpen(true);
+          }}
           style={{
             left: dragX !== null ? dragX : side === "left" ? PAD : `calc(100% - ${PAD + BTN}px)`,
             transition: dragX !== null ? "none" : "left 0.25s ease",

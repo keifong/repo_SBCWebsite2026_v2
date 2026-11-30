@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";            // NEW
-import styles from "./navbar.module.css";
+import styles from "./navbarWhite.module.css";
 import Image from "next/image";
 
 const DRAWER_W = 130;
@@ -212,7 +212,7 @@ function Navbar() {
 
         <Link href="/home" className={styles.link_logo}>
           <Image
-            src="/churchLogo/sbc_logoBlack.png"
+            src="/churchLogo/sbc_logoWhite.png"
             alt="Singapore Baptist Church"
             width={200}
             height={60}
