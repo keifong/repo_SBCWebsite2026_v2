@@ -1,6 +1,6 @@
 import Image from "next/image";
-import styles from "./events.module.css";
-import type { EventItem } from "./eventsData";
+import styles from "./eventCard.module.css";
+import type { EventItem } from "@/app/(main)/events/eventsData";
 
 interface EventCardProps {
     event: EventItem;

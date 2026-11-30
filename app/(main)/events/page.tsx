@@ -4,23 +4,26 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 
 import styles from "./events.module.css";
-import EventCard from "./eventCard";
-import EventPopup from "./eventPopup";
-import {
-    carouselImages,
-    fellowshipsList,
-    fellowshipMap,
-} from "./eventsData";
+import EventCard from "@/components/events/eventCard";
+import EventPopup from "@/components/events/eventPopup";
+import EventsProgressBar from "@/components/events/eventsProgressBar";
+import { parseDate } from "./parseDate";
+import { fellowshipsList, fellowshipMap } from "./eventsData";
 import type { EventItem } from "./eventsData";
 import brickWall from "@/public/brickWall.png";
 import brickOutline from "@/public/brickOutlines.png";
 
+// the only filter tabs that are shown
+const FILTER_TABS = ["Adult", "Young Adult", "Youth", "Kidz", "All"];
+const visibleFellowships = fellowshipsList.filter((f) => FILTER_TABS.includes(f.name));
+
 function Events() {
-    const [currImage, setCurrImage] = useState(0);
-    const [isTransitioning, setIsTransitioning] = useState(false);
-    // const [popup, setPopup] = useState(null);
+    // video 
+    const [videoUrl, setVideoUrl] = useState<string | null>(null);
+    const [videoLoading, setVideoLoading] = useState(true);
+    const [videoError, setVideoError] = useState<string | null>(null);
+    // 
     const [popup, setPopup] = useState<EventItem | null>(null);
-    // const [selFellowship, setSelFellowship] = useState(null);
     const [selFellowship, setSelFellowship] = useState<string | null>(null);
     const [searchText, setSearchText] = useState("");
 
@@ -68,181 +71,153 @@ function Events() {
         fetchEvents();
     }, []);
 
-    //  progress bar
-    // step 1: parse dates to javascript date objects and sort the events chronologically
-    const parseDate = (dateTimeStr: string) => {
-        const datePart = dateTimeStr.split(',')[0].trim() // "03/01/2026"
-        const [day, month, year] = datePart.split('/')   // ["03", "01", "2026"]
-        return new Date(`${year}/${month}/${day}`)        // new Date("2026/01/03")
-    }
+    // fetching from events_videoTable
+    useEffect(() => {
+        const controller = new AbortController();
 
-    const sortedEvents = [...events].sort((a, b) => 
-        parseDate(a.dateTime).getTime() - parseDate(b.dateTime).getTime()
-    )
-    // console.log(sortedEvents.map(e => e.title + " - " + e.dateTime))
+        const fetchVideo = async () => {
+            try {
+                setVideoLoading(true);
+                setVideoError(null);
+
+                const response = await fetch("/api/events/video", {
+                    signal: controller.signal,
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch video: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // temp
+                console.log("Video URLs:", data.video);
+
+                // Use the first video in the returned array
+                if (data.video && data.video.length > 0) {
+                    setVideoUrl(data.video[0]);
+                } else {
+                    setVideoError("No video available.");
+                }
+
+            } catch (err) {
+                if (err instanceof Error && err.name === "AbortError") {
+                    return;
+                }
+
+                console.error("Failed to fetch events video:", err);
+                setVideoError("Unable to load the events video.");
+            } finally {
+                if (!controller.signal.aborted) {
+                    setVideoLoading(false);
+                }
+            }
+        };
+
+        fetchVideo();
+
+        return () => controller.abort();
+    }, []);
 
     const filteredEvents = [...events]
-        .filter(e => selFellowship ? e.fellowships.includes(selFellowship) : true)
-        .filter(e => searchText ? e.title.toLowerCase().includes(searchText.toLowerCase()) : true)
-        .sort((a, b) => parseDate(a.dateTime).getTime() - parseDate(b.dateTime).getTime())
+        .filter((e) => (selFellowship ? e.fellowships.includes(selFellowship) : true))
+        .filter((e) => (searchText ? e.title.toLowerCase().includes(searchText.toLowerCase()) : true))
+        .sort((a, b) => parseDate(a.dateTime).getTime() - parseDate(b.dateTime).getTime());
 
-
-    const calculateProgress = () => {
-        if (sortedEvents.length === 0) return 0;
-
-        const today = new Date();
-        today.setHours(0, 0, 0, 0) // strip time, compare dates only
-        // check if today's date is past the first event
-        if (today < parseDate(sortedEvents[0].dateTime)) return 0
-
-        // check if today's date is past the last event
-        if (today >= parseDate(sortedEvents[sortedEvents.length - 1].dateTime)) return 100
-
-        // find which segment today is in
-        for (let i = 0; i < sortedEvents.length - 1; i++) {
-            const segmentStart = parseDate(sortedEvents[i].dateTime)
-            const segmentEnd = parseDate(sortedEvents[i + 1].dateTime)
-
-            if (today >= segmentStart && today < segmentEnd) {
-                // exactly on an event node
-                if (today.getTime() === segmentStart.getTime()) {
-                    return (i / (sortedEvents.length - 1)) * 100
-                }
-                // anywhere between two events = 50% of that segment
-                return ((i + 0.5) / (sortedEvents.length - 1)) * 100
-            }
-        }
-        return 0
-    }
-    const progressPercent = calculateProgress()
-    // console.log(progressPercent)
-    const today = new Date()
-    
     return (
         <div className={styles.events_wrap}>
-            <Image
-                src={brickWall}
-                className={styles.bw1_event}
-                alt="Brick wall"
-                width={100}
-                height={100}
-            />
+            <Image src={brickWall} className={styles.bw1_event} alt="Brick wall" width={100} height={100} />
+            <Image src={brickWall} className={styles.bw2_event} alt="Brick wall" width={100} height={100} />
 
-            <Image
-                src={brickWall}
-                className={styles.bw2_event}
-                alt="Brick wall"
-                width={100}
-                height={100}
-            />
-            <div className={`div_row ${styles.div_eventsTitle}`}>
-                <div className={styles.div_carouselWrapper}>
-                    <Image
-                        className={`${styles.img_carousel2} ${
-                            isTransitioning
-                                ? styles.fade_out
-                                : styles.fade_in
-                        }`}
-                        src={carouselImages[currImage]}
-                        key={currImage}
-                        alt="Carousel image"
-                        width={1920}
-                        height={1080}
-                        sizes="100vw"
-                    />
-                    </div>
-                    <div className={styles.carousel_texts}>
-                        <h1>Events for<br/>2026</h1>
-                        <p>Disclaimer: This is a tentative skeleton of the events our church will have for this year</p>
-                        <p>Subject to addition of events as the year progresses</p>
-                        <Image
-                            src={brickOutline}
-                            className={styles.bo_events}
-                            alt="Brick outline"
-                            width={100}
-                            height={100}
-                        />
-                    </div>
-            </div>
-            <div className='greenSeperator'></div>
-                <div className={styles.div_eventsProgressBar}>
-                    <div className={styles.div_timeline_line}>
-                        <div
-                            className={styles.div_progressFill}
-                            style={{ width: `${progressPercent}%` }}
-                        />
-                    </div>
-                    
-                    {sortedEvents.map((event, index) => (
-                        <div
-                            className={`${styles.div_timelineNode} ${
-                                index % 2 === 0
-                                    ? styles.node_above
-                                    : styles.node_below
-                            }`}
-                            key={index}
-                            style={{
-                                left: `${
-                                    sortedEvents.length === 1
-                                        ? 0
-                                        : (index / (sortedEvents.length - 1)) * 100
-                                }%`,
-                            }}
-                        >
-                            <div className={styles.node_dot} />
-                            <div className={`${styles.div_pbdetails} ${
-                                    parseDate(event.dateTime) <= today
-                                        ? styles.node_past
-                                        : styles.node_future
-                                }`}>
-                                <div className={styles.node_label}>
-                                    {event.title}
-                                </div>
-
-                                <div className={styles.node_dt}>
-                                    {event.dateTime}
-                                </div>
-                            </div>
+            {/* Title + video */}
+            <div className={styles.div_eventsTitle}>
+                <div className={styles.div_videoBackground}>
+                    {videoLoading ? (
+                        <div className={styles.video_placeholder}>
+                            Loading video...
                         </div>
-                    ))}
+                    ) : videoError ? (
+                        <div className={styles.video_placeholder}>
+                            {videoError}
+                        </div>
+                    ) : videoUrl ? (
+                        <video
+                            className={styles.video_fullscreen}
+                            src={videoUrl}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            preload="auto"
+                        />
+                    ) : (
+                        <div className={styles.video_placeholder}>
+                            No video available.
+                        </div>
+                    )}
                 </div>
+
+                <div className={styles.carousel_texts}>
+                    <h1>Events for<br />2026</h1>
+                    <p>Disclaimer: This is a tentative skeleton of the events our church will have for this year</p>
+                    <p>Subject to addition of events as the year progresses</p>
+                    <Image
+                        src={brickOutline}
+                        className={styles.bo_events}
+                        alt="Brick outline"
+                        width={100}
+                        height={100}
+                    />
+                </div>
+            </div>
+
+            <div className="greenSeperator"></div>
+
+            {/* Timeline */}
+            <EventsProgressBar events={events} />
+
+            {/* Filter + search */}
             <div className={`div_row ${styles.div_legends_search}`}>
                 <div className="div_column">
-                    <h4 className={styles.filterby}>
-                        Filter By
-                    </h4>
+                    <h4 className={styles.filterby}>Filter By</h4>
 
-                    <div
-                        className={`div_row ${styles.div_fellowbtns}`}
-                    >
-                        {fellowshipsList.map((fellowship, index) => (
-                            <button
-                                key={index}
-                                className={`${styles.fellowship_btn} ${
-                                    selFellowship === fellowshipMap[fellowship.name]
-                                        ? styles.fellowship_btn_selected
-                                        : ''
-                                }`}
-                                style={{backgroundColor: fellowship.bgColour}}
-                                onClick={() => {
-                                    setSearchText(''),
-                                    setSelFellowship(
-                                    fellowship.name === "All" ? null : fellowshipMap[fellowship.name]
-                                )
-                                }}>
-                                {fellowship.name}
-                            </button>
-                        ))}
+                    <div className={`div_row ${styles.div_fellowbtns}`}>
+                        {visibleFellowships.map((fellowship) => {
+                            const selected =
+                                fellowship.name === "All"
+                                    ? selFellowship === null
+                                    : selFellowship === fellowshipMap[fellowship.name];
+
+                            return (
+                                <button
+                                    key={fellowship.name}
+                                    type="button"
+                                    className={`${styles.fellowship_btn} ${selected ? styles.fellowship_btn_selected : ""}`}
+                                    style={{ backgroundColor: fellowship.bgColour }}
+                                    onClick={() => {
+                                        setSearchText("");
+                                        setSelFellowship(
+                                            fellowship.name === "All" ? null : fellowshipMap[fellowship.name]
+                                        );
+                                    }}
+                                >
+                                    {fellowship.name}
+                                </button>
+                            );
+                        })}
                     </div>
                 </div>
+
                 <input
-                    placeholder="search"
+                    placeholder="Search"
                     className={styles.input_search}
                     value={searchText}
                     onChange={(e) => setSearchText(e.target.value)}
                 />
             </div>
-                        {isLoading ? (
+
+            {/* Event cards */}
+            {isLoading ? (
                 <p>Loading events...</p>
             ) : error ? (
                 <p>{error}</p>
@@ -251,21 +226,12 @@ function Events() {
             ) : (
                 <div className={`div_row ${styles.div_eventsListings}`}>
                     {filteredEvents.map((myEvent) => (
-                        <EventCard
-                            key={myEvent.id}
-                            event={myEvent}
-                            onClick={() => setPopup(myEvent)}
-                        />
+                        <EventCard key={myEvent.id} event={myEvent} onClick={() => setPopup(myEvent)} />
                     ))}
                 </div>
             )}
 
-            {popup && (
-                <EventPopup
-                    event={popup}
-                    onClose={() => setPopup(null)}
-                />
-            )}
+            {popup && <EventPopup event={popup} onClose={() => setPopup(null)} />}
         </div>
     );
 }

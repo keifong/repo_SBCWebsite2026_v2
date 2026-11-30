@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 
-import styles from "./events.module.css";
-import type { EventItem } from "./eventsData";
+import styles from "./eventPopup.module.css";
+import type { EventItem } from "@/app/(main)/events/eventsData";
 
 import brickWall from "@/public/brickWall.png";
 

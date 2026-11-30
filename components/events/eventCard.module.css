@@ -1,0 +1,62 @@
+.div_eventElement {
+    width: 20vw;
+    height: auto;
+    padding: 2vw;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    margin: 0.1vw;
+    margin-bottom: 1vw;
+    transition: 0.1s ease-in-out;
+    border-radius: 0.5vw;
+    cursor: pointer;
+}
+
+.div_eventElement:hover {
+    transform: scale(1.1);
+}
+
+.div_eventElement h2 {
+    font-family: 'Martel Sans Black';
+    margin: 0;
+    font-size: clamp(15px, 1vw, 200px);
+    line-height: 1.3;
+    padding-top: 0.5vw;
+}
+
+.div_eventElement h3 {
+    font-family: 'Martel Sans Reg';
+    margin: 0;
+    font-size: clamp(13px, 0.8vw, 170px);
+    line-height: 1.3;
+}
+
+.div_eventElement p {
+    font-family: 'Martel Sans Reg';
+    margin: 0;
+    font-size: clamp(10px, 0.7vw, 150px);
+    line-height: 1.3;
+}
+
+.div_eventElement img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ------------- mobile ------------- */
+
+@media (max-width: 768px) {
+    .div_eventElement {
+        width: min(88vw, 420px);
+        padding: 16px;
+        margin: 0 0 16px;
+    }
+
+    .div_eventElement:hover {
+        transform: none;
+    }
+
+    .div_eventElement h2 { font-size: 18px; }
+    .div_eventElement h3 { font-size: 15px; }
+    .div_eventElement p  { font-size: 14px; }
+}

@@ -1,10 +1,5 @@
 import type { ImageProps } from "next/image";
 
-import placeholder1 from "@/public/events/gifting.png";
-import placeholder2 from "@/public/events/happy.png";
-import placeholder3 from "@/public/events/jaydon.png";
-import placeholder4 from "@/public/events/robes.jpg";
-
 export interface EventItem {
     id: number;
     title: string;
@@ -14,13 +9,6 @@ export interface EventItem {
     description: string;
     images: ImageProps["src"][];
 }
-
-export const carouselImages: ImageProps["src"][] = [
-    placeholder1,
-    placeholder2,
-    placeholder3,
-    placeholder4,
-];
 
 
 export const fellowshipsList = [
