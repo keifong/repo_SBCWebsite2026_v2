@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";            // NEW
-import styles from "./navbarWhite.module.css";
+import styles from "./navbar.module.css";
 import Image from "next/image";
 
 const DRAWER_W = 130;
