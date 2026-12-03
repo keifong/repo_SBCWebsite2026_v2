@@ -83,37 +83,53 @@
 }
 
 /* phones: the timeline scrolls sideways so the text can stay readable */
+
+/* ------------- mobile ------------- */
+
 @media (max-width: 768px) {
+
     .scroller {
-        margin: 2rem 0 1rem;
-        padding: 0 70px;               /* room for the first and last labels */
+        margin: 20px 0 12px;
+        padding: 0 12px;
         overflow-x: auto;
+        overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .scroller::-webkit-scrollbar {
+        display: none;
     }
 
     .track {
-        height: 200px;
-        min-width: calc(var(--count, 1) * 130px);   /* 130px per event */
+        height: 145px;
+        min-width: calc(var(--count, 1) * 105px);
+    }
+
+    .line {
+        height: 3px;
     }
 
     .dot {
-        width: 12px;
-        height: 12px;
+        width: 9px;
+        height: 9px;
     }
 
     .details {
-        margin: 8px 0;
-        padding: 6px 8px;
-        border-radius: 8px;
+        margin: 6px 0;
+        padding: 5px 6px;
+        border-radius: 6px;
     }
 
     .label {
-        width: 120px;
-        font-size: 13px;
+        width: 90px;
+        font-size: 11px;
+        line-height: 1.2;
     }
 
     .date {
-        width: 120px;
-        font-size: 12px;
+        width: 90px;
+        font-size: 10px;
+        line-height: 1.3;
     }
 }

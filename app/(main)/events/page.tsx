@@ -129,6 +129,7 @@ function Events() {
             <Image src={brickWall} className={styles.bw1_event} alt="Brick wall" width={100} height={100} />
             <Image src={brickWall} className={styles.bw2_event} alt="Brick wall" width={100} height={100} />
 
+
             {/* Title + video */}
             <div className={styles.div_eventsTitle}>
                 <div className={styles.div_videoBackground}>
@@ -171,7 +172,7 @@ function Events() {
                 </div>
             </div>
 
-            <div className="greenSeperator"></div>
+            <div id="greenSeperator"></div>
 
             {/* Timeline */}
             <EventsProgressBar events={events} />

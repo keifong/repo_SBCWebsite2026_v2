@@ -13,7 +13,7 @@
     box-sizing: border-box;
 }
 
-.div_popup {
+/* .div_popup {
     position: relative;
     z-index: 1;
     width: 50vw;
@@ -24,7 +24,33 @@
     padding: 2vw;
     background-color: #FFFFFF;
     border-radius: 2vw;
+} */
+
+.div_popup {
+    position: relative;
+    z-index: 1;
+    width: 50vw;
+    max-height: 96vh;
+    overflow:hidden;
+    box-sizing: border-box;
+    padding: 2vw;
+    background-color: #FFFFFF;
+    border-radius: 2vw;
 }
+
+.div_popup_scroll {
+    position: relative;
+    z-index: 2; /* Keeps text and buttons above the corner images */
+    width: 100%;
+    max-height: 96vh;
+    overflow-y: auto;
+    padding: 2vw;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+}
+
 
 .popup_close {
     position: sticky;
@@ -47,25 +73,72 @@
     height: auto;
     align-self: center;
 }
+/* origianl */
+/* .o_bw {
+    position: fixed;
+    top: 0;
+    left: 0;
+    rotate: 180deg;
+    z-index: -1;
+    width: 35vw;
+    height: auto;
+}
+
+.o_bw2 {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    width: 35vw;
+    height: auto;
+} */
 
 .o_bw {
     position: absolute;
     top: 0;
     left: 0;
     rotate: 180deg;
-    z-index: -1;
-    width: 30vw;
+    z-index: 1;
+    width: 35%;
     height: auto;
+    pointer-events: none;
 }
 
 .o_bw2 {
     position: absolute;
     right: 0;
     bottom: 0;
-    z-index: -1;
+    z-index: 1;
+    width: 35%;
+    height: auto;
+    pointer-events: none;
+}
+
+
+/* .o_bw {
+    position: fixed;
+    top: 0;
+    left: 0;
+
     width: 30vw;
     height: auto;
+
+    rotate: 180deg;
+    z-index: 0;
+    pointer-events: none;
 }
+
+.o_bw2 {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+
+    width: 30vw;
+    height: auto;
+
+    z-index: 0;
+    pointer-events: none;
+} */
 
 .div_overlay_header {
     margin: 0;
@@ -97,22 +170,43 @@
     margin-top: 0.5vw;
 }
 
-.img_popup_carou {
-    width: 14vw;
-    height: auto;
+
+
+.div_overlay_carousel {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1vw;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
     flex-shrink: 0;
 }
 
-.div_overlay_carousel {
-    overflow: hidden;
-    width: 100%;
+.div_overlay_carousel::-webkit-scrollbar {
+    display: none;
 }
 
-.carousel_track_popup {
-    display: flex;
-    gap: 1vw;
-    transition: transform 0.5s ease-in-out;
+.img_popup_carou {
+    display: block;
+    width: 14vw;
+    height: 9vw;
+
+    flex: 0 0 auto;
+    object-fit: cover;
+
+    border-radius: 8px;
 }
+
+
 
 .div_overlay_title {
     justify-content: space-between;
@@ -139,25 +233,85 @@
 }
 
 /* ------------- mobile ------------- */
-
 @media (max-width: 768px) {
+
+    .div_overlay_background {
+        align-items: center;
+        padding: 12px 0;
+    }
+
     .div_popup {
-        width: 92vw;
+        width: 92%;
+        max-height: 94dvh;
         padding: 16px;
         border-radius: 16px;
+        overflow-y: auto;
+    }
+
+    .div_popup_scroll {
+        max-height: 94dvh;
+        padding: 16px;
+    }
+
+    .popup_close {
+        font-size: 2rem;
     }
 
     .popup_primeImage {
         width: 100%;
+        height: auto;
+        max-height: 250px;
+        object-fit: contain;
     }
 
-    .img_popup_carou {
-        width: 40vw;
+    .div_overlay_title {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .div_overlay_header {
+        margin-top: 12px;
+    }
+
+    .div_overlay_header h1 {
+        font-size: 25px;
     }
 
     .div_overlay_header h3,
     .div_overlay_header p,
     .p_overlay_des {
-        font-size: 16px;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .p_overlay_des {
+        margin-top: 12px;
+    }
+
+    .btn_overlayCU {
+        margin-top: 8px;
+        font-size: 14px;
+    }
+
+    .div_overlay_carousel {
+        width: 100%;
+        min-width: 0;
+        gap: 12px;
+        padding-bottom: 6px;
+    }
+
+    .img_popup_carou {
+        width: 40vw;
+        max-width: 180px;
+        height: 120px;
+
+        flex: 0 0 auto;
+        object-fit: cover;
+    }
+
+    .o_bw,
+    .o_bw2 {
+        width: 50%;
+        position:absolute;
     }
 }

@@ -48,11 +48,27 @@ function EventsProgressBar({ events }: { events: EventItem[] }) {
     useEffect(() => {
         const scroller = scrollRef.current;
         const track = trackRef.current;
-        if (!scroller || !track) return;
 
-        const x = track.offsetLeft + (track.offsetWidth * progress) / 100 - scroller.clientWidth / 2;
-        scroller.scrollLeft = Math.max(0, x);
+        if (!scroller || !track || window.innerWidth > 768) return;
+
+        const progressPosition =
+            track.offsetWidth * (progress / 100);
+
+        const targetScroll =
+            progressPosition - scroller.clientWidth / 2;
+
+        scroller.scrollTo({
+            left: Math.max(
+                0,
+                Math.min(
+                    targetScroll,
+                    scroller.scrollWidth - scroller.clientWidth
+                )
+            ),
+            behavior: "smooth",
+        });
     }, [events.length, progress]);
+
 
     if (sorted.length === 0) return null;
 

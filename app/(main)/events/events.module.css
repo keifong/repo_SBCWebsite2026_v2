@@ -37,6 +37,13 @@
 .carousel_texts {
     position: relative;
     z-index: 1;
+    background-color: #ffffff69;
+    margin: 4vw 2vw 2vw;
+    padding: 0 0 2vw;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    border-radius: 2vw;
 }
 
 .video_placeholder {
@@ -93,20 +100,20 @@
 }
 
 .bw1_event {
-    position: absolute;
-    top: 35vw;
+    position: fixed;
+    top: 0;
     right: 0;
     z-index: -1;
-    width: clamp(10px, 60vw, 500px);
+    width: clamp(10px, 30vw, 500px);
     height:auto;
 }
 
 .bw2_event {
-    position: absolute;
+    position: fixed;
     bottom: 0;
     left: 0;
     z-index: -1;
-    width: clamp(10px, 60vw, 500px);
+    width: clamp(10px, 30vw, 500px);
     height:auto;
     rotate: 180deg;
 }
@@ -314,34 +321,74 @@
 }
 
 /* ------------- mobile ------------- */
-
 @media (max-width: 768px) {
-    /* title + carousel: image on top, text below */
+
+    /* Hero video and title */
     .events_wrap .div_eventsTitle {
+        display: flex;
         flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 65svh;
+        padding: 20px 0;
+        box-sizing: border-box;
     }
 
-    .div_carouselWrapper {
+    .div_videoBackground {
+        position: absolute;
+        inset: 0;
         width: 100%;
+        height: 100%;
+    }
+
+    .video_fullscreen {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
     }
 
     .carousel_texts {
-        width: 100%;
-        padding: 6vw 5vw 4vw;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        width: calc(100% - 36px);
+        max-width: 550px;
+
+        margin: 0 auto;
+        padding: 24px 18px;
+
+        box-sizing: border-box;
+        border-radius: 16px;
+        background-color: #ffffff7e;
+
+        text-align: center;
     }
 
     .carousel_texts h1 {
-        font-size: 30px;
-        margin: 0 0 12px;
+        font-size: clamp(30px, 8vw, 42px);
+        line-height: 1.15;
+        margin: 0 0 14px;
+        text-align: center;
     }
 
     .carousel_texts p {
         font-size: 14px;
-        line-height: 1.4;
-        margin-bottom: 6px;
+        line-height: 1.5;
+        margin: 0 0 8px;
+        text-align: center;
     }
 
-    /* filter + search */
+    .bo_events {
+        width: 75px;
+    }
+
+    /* Filter + search */
     .events_wrap .div_legends_search {
         flex-direction: column;
         align-items: stretch;
@@ -383,7 +430,6 @@
         font-size: 16px;
     }
 
-    /* the card list itself */
     .events_wrap .div_eventsListings {
         justify-content: center;
     }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 
@@ -19,53 +19,63 @@ export default function EventPopup({
     onClose,
 }: EventPopupProps) {
     const [mounted, setMounted] = useState(false);
-    const [carouselIndex, setCarouselIndex] = useState(0);
-    const [isResetting, setIsResetting] = useState(false);
 
-    const popup_nextImg = () => {
-      const totImg = event.images.length;
-      const visibleImg = 3;
+    const carouselRef = useRef<HTMLDivElement>(null);
 
-      const maxShifts = Math.floor(totImg / visibleImg) + 1;
-      const currentShift = Math.floor(carouselIndex / visibleImg);
-
-      if (currentShift >= maxShifts - 1) {
-          setIsResetting(true);
-          setCarouselIndex(0);
-
-          setTimeout(() => setIsResetting(false), 50);
-      } else {
-          setCarouselIndex((prev) => prev + 1);
-      }
-    };
-
+    
+    // Automatically scroll through event images on desktop and mobile
     useEffect(() => {
-      const interval = setInterval(() => {
-          popup_nextImg();
-      }, 3000);
+        // Wait until the popup has mounted
+        if (!mounted || event.images.length <= 1) return;
 
-      return () => clearInterval(interval);
-  }, [carouselIndex, event]);
+        const carousel = carouselRef.current;
+
+        if (!carousel) return;
+
+        const interval = setInterval(() => {
+            const firstImage = carousel.firstElementChild as HTMLElement | null;
+
+            if (!firstImage) return;
+
+            const imageWidth = firstImage.getBoundingClientRect().width;
+
+            const gap =
+                parseFloat(getComputedStyle(carousel).gap) || 0;
+
+            const step = imageWidth + gap;
+
+            const maxScroll =
+                carousel.scrollWidth - carousel.clientWidth;
+
+            if (maxScroll <= 0) return;
+
+            // Return to the beginning after reaching the end
+            if (carousel.scrollLeft >= maxScroll - 2) {
+                carousel.scrollTo({
+                    left: 0,
+                    behavior: "smooth",
+                });
+            } else {
+                // Move to the next image
+                carousel.scrollTo({
+                    left: Math.min(
+                        carousel.scrollLeft + step,
+                        maxScroll
+                    ),
+                    behavior: "smooth",
+                });
+            }
+        }, 3000);
+
+        return () => clearInterval(interval);
+
+    }, [mounted, event.id, event.images.length]);
+
+    
     
     useEffect(() => {
         setMounted(true);
     }, []);
-
-    useEffect(() => {
-        setCarouselIndex(0);
-    }, [event]);
-
-    useEffect(() => {
-        if (event.images.length <= 3) return;
-
-        const interval = setInterval(() => {
-            setCarouselIndex((prev) =>
-                prev >= event.images.length - 1 ? 0 : prev + 1
-            );
-        }, 3000);
-
-        return () => clearInterval(interval);
-    }, [event]);
 
     useEffect(() => {
         if (!mounted) return;
@@ -89,6 +99,25 @@ export default function EventPopup({
                 className={`div_column ${styles.div_popup}`}
                 onClick={(e) => e.stopPropagation()}
             >
+                <Image
+                    src={brickWall}
+                    className={styles.o_bw}
+                    alt=""
+                    aria-hidden="true"
+                    width={200}
+                    height={200}
+                />
+
+                <Image
+                    src={brickWall}
+                    className={styles.o_bw2}
+                    alt=""
+                    aria-hidden="true"
+                    width={200}
+                    height={200}
+                />
+
+                <div className={styles.div_popup_scroll}>
                 <button
                     type="button"
                     className={styles.popup_close}
@@ -98,14 +127,16 @@ export default function EventPopup({
                     &times;
                 </button>
 
-                <Image
-                    className={styles.popup_primeImage}
-                    src={event.images[0]}
-                    alt={event.title}
-                    width={1920}
-                    height={1080}
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                />
+                {event.images.length > 0 && (
+                    <Image
+                        className={styles.popup_primeImage}
+                        src={event.images[0]}
+                        alt={event.title}
+                        width={1920}
+                        height={1080}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                )}
 
                 <div
                     className={`div_row ${styles.div_overlay_title}`}
@@ -131,35 +162,34 @@ export default function EventPopup({
                     Take a look
                 </h3>
 
-                <div className={styles.div_overlay_carousel}>
+                {event.images.length > 0 ? (
                     <div
-                        className={styles.carousel_track_popup}
-                        style={{
-                            transform: `translateX(-${carouselIndex * 15}vw)`,
-                            transition: isResetting ? "none" : "transform 0.5s ease-in-out",
-                        }}
+                        className={styles.div_overlay_carousel}
+                        ref={carouselRef}
                     >
                         {event.images.map((img, index) => (
                             <Image
                                 src={img}
-                                key={index}
+                                key={`${event.id}-${index}`}
                                 alt={`${event.title} photo ${index + 1}`}
                                 className={styles.img_popup_carou}
                                 width={600}
                                 height={400}
-                                sizes="15vw"
+                                sizes="(max-width: 768px) 40vw, 14vw"
                             />
                         ))}
                     </div>
-                </div>
+                ) : (
+                    <p>No additional images available.</p>
+                )}
 
-                <Image
+                {/* <Image
                     src={brickWall}
                     className={styles.o_bw}
                     alt=""
                     aria-hidden="true"
-                    width={100}
-                    height={100}
+                    width={200}
+                    height={200}
                 />
 
                 <Image
@@ -167,9 +197,10 @@ export default function EventPopup({
                     className={styles.o_bw2}
                     alt=""
                     aria-hidden="true"
-                    width={100}
-                    height={100}
-                />
+                    width={200}
+                    height={200}
+                /> */}
+            </div>    
             </div>
         </div>,
         document.body
