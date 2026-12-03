@@ -1,0 +1,132 @@
+
+/* =========================
+   DESKTOP STEWARD INFORMATION
+========================= */
+
+.div_stewardInfo {
+    position: relative;
+    flex: 1;
+    background-color: #942636;
+    transition: opacity 0.3s ease;
+}
+
+.div_stewardWrapper {
+    display: flex;
+    margin-top: 3vw;
+    margin-left: 3vw;
+}
+
+.div_image {
+    position: relative;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    width: 100vw;
+}
+
+.img_stewInDes {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.div_nameRole {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 1vw;
+    color: #FFFFFF;
+}
+
+.img_des {
+    width: clamp(50px, 12vw, 300px);
+    height: clamp(50px, 12vw, 300px);
+    object-fit: cover;
+}
+
+/* NAME AND ROLE */
+
+.div_nameRole h2 {
+    margin: 0 0 0.25rem;
+    font-family: 'Martel Sans Bold';
+    font-size: clamp(5px, 2.5vw, 50px);
+}
+
+.div_nameRole h3 {
+    margin: 0;
+    font-family: 'Martel Sans Reg';
+    font-size: clamp(5px, 1.2vw, 25px);
+}
+
+.div_nameRole h4 {
+    margin: -0.5rem 0 0;
+    font-family: 'Martel Sans Light';
+    font-size: clamp(5px, 1vw, 25px);
+}
+
+/* DESCRIPTION */
+
+.div_info {
+    position: relative;
+    z-index: 2;
+    margin: 1vw;
+}
+
+.div_info p {
+    color: #FFFFFF;
+    font-family: 'Martel Sans Light';
+    font-size: clamp(5px, 1.2vw, 25px);
+}
+
+/* =========================
+   MOBILE STEWARD INFORMATION
+========================= */
+
+.div_stewardInfo_mn {
+    position: relative;
+    padding: 3vw;
+    background-color: #942636;
+}
+
+.img_stewInDes_mn {
+    display: block;
+    width: 40vw;
+    height: auto;
+    object-fit: cover;
+}
+
+.div_info_mn {
+    position: relative;
+    z-index: 3;
+    color: #FFFFFF;
+}
+
+/* MOBILE NAME AND ROLE */
+
+.div_info_mn h2 {
+    margin: 0;
+    font-family: 'Martel Sans Bold';
+    font-size: clamp(10px, 3vw, 80px);
+}
+
+.div_info_mn h4 {
+    margin: 0;
+    font-family: 'Martel Sans Bold';
+    font-size: clamp(10px, 2vw, 70px);
+}
+
+.div_info_mn p {
+    width: 80%;
+    margin: 0;
+    font-family: 'Martel Sans Reg';
+    font-size: clamp(10px, 1.5vw, 50px);
+}
+
+.img_leaderBo1 {
+    position: absolute;
+    top: 0;
+    left: 40vw;
+    z-index: 0;
+    width: clamp(10px, 10vw, 100px);
+    margin: 2vw;
+}

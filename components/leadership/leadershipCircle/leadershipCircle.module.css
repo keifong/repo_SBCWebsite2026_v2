@@ -1,0 +1,77 @@
+
+/* STEWARD CIRCLE */
+
+.stewardCircle {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s linear;
+    z-index: 1;
+}
+
+.img_stewardImg {
+    width: clamp(50px, 8vw, 120px);
+    height: clamp(50px, 8vw, 120px);
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+}
+
+.stewardCircle.active {
+    border: clamp(2px, 0.5vw, 10px) solid #942636;
+    border-radius: 200px;
+    z-index: 13;
+}
+
+
+/* SBC LEADERSHIP CIRCLE */
+
+.div_SBCLeadership {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 55vw;
+}
+
+/* LEADERSHIP CIRCLE SVG */
+
+.svg_quarterCircle {
+    position: absolute;
+    top: 0;
+    right: 0.5vw;
+    width: 51vw;
+    height: 51vw;
+    overflow: visible;
+    z-index: 1;
+}
+
+/* CHRIST CENTRE IMAGE */
+
+.imgCC {
+    position: absolute;
+    width: 8vw;
+    height: auto;
+    top: 0;
+    right: 1vw;
+    border-radius: 50%;
+    object-fit: cover;
+    z-index: 2;
+}
+
+/* SELECTED STEWARD INFORMATION */
+
+.stewardInfo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 0;
+}
+
+.stewardInfo img {
+    display: block;
+    width: 70vw;
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+}
