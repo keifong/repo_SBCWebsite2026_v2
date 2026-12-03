@@ -18,7 +18,7 @@ export default function RootLayout({
                 <main className="mainContent">
                     {children}
                 </main>
-                <Footer/>
+                {/* <Footer/> */}
             </body>
         </html>
     );

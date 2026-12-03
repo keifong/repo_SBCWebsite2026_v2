@@ -268,6 +268,18 @@
 /* mobile */
 @media (max-width: 768px) {
 
+  .div_faTitle h1 {
+    font-size: clamp(15px, 6vw, 120px);
+  }
+
+  .div_attentionAction {
+    text-align: center;
+  }
+
+  .cgBtnContainer h3 {
+    font-size: 3vw;
+  }
+
   /* ---------- Cell Groups row: stacked ---------- */
   .fellowship_wrapper .faInfo {
     flex-direction: column;
