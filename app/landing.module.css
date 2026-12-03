@@ -192,24 +192,24 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: #ffffffbd;
+    background-color: #ffffffc7;
     border-radius: 1vw;
     padding: 3vw;
     box-sizing: border-box;
   }
 
   .img_landingLogo {
-    width: 35vw;
+    width: 40vw;
     max-width: 100%;
     height: auto;
   }
 
   .welcome {
-    font-size: clamp(1.5rem, 5vw, 250px);
+    font-size: clamp(1.5rem, 5vw, 350px);
   }
 
   .description {
-    width: 50%;
+    width: 70%;
     font-size: clamp(0.8rem, 2.5vw, 100px);
     line-height: 1.3;
   }
