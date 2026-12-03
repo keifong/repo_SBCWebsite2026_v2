@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 
 import styles from "./events.module.css";
-import EventCard from "@/components/events/eventCard";
+// import EventCard from "@/components/events/eventCard";
+import dynamic from "next/dynamic";
 import EventPopup from "@/components/events/eventPopup";
 import EventsProgressBar from "@/components/events/eventsProgressBar";
 import { parseDate } from "./parseDate";
@@ -12,6 +13,11 @@ import { fellowshipsList, fellowshipMap } from "./eventsData";
 import type { EventItem } from "./eventsData";
 import brickWall from "@/public/brickWall.png";
 import brickOutline from "@/public/brickOutlines.png";
+
+const EventCards = dynamic(() => import("@/components/events/eventCard"), {
+  ssr: false, // Skips rendering the cards during the initial server load
+  loading: () => <div style={{ minHeight: "400px" }} />, // Keeps page height stable while loading
+});
 
 // the only filter tabs that are shown
 const FILTER_TABS = ["Adult", "Young Adult", "Youth", "Kidz", "All"];
@@ -227,7 +233,8 @@ function Events() {
             ) : (
                 <div className={`div_row ${styles.div_eventsListings}`}>
                     {filteredEvents.map((myEvent) => (
-                        <EventCard key={myEvent.id} event={myEvent} onClick={() => setPopup(myEvent)} />
+                        // <EventCard key={myEvent.id} event={myEvent} onClick={() => setPopup(myEvent)} />
+                        <EventCards key={myEvent.id} event={myEvent} onClick={() => setPopup(myEvent)} />
                     ))}
                 </div>
             )}
