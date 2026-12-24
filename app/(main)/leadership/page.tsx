@@ -86,17 +86,19 @@ export default function LeadershipNew() {
                 Leadership Stewards
             </h1>
 
-            <LeadershipCircle
-                stewards={stewards}
-                selected={selected}
-                onSelect={setSelected}
-            />
+            <div className={styles.div_leadershipStage}>
 
-            <div className="greenSeperator" />
+                <LeadershipCircle
+                    stewards={stewards}
+                    selected={selected}
+                    onSelect={setSelected}
+                />
 
-            {selectedSteward && (
-                <StewardInfo steward={selectedSteward} />
-            )}
+                {selectedSteward && (
+                    <StewardInfo steward={selectedSteward} />
+                )}
+
+            </div>
 
         </div>
     );

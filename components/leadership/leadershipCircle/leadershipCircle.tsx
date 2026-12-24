@@ -235,10 +235,6 @@ export default function LeadershipCircle({
         return `<defs>${defs}</defs>${svgContent}`;
     };
 
-    const selectedSteward = stewards.find(
-        (steward) => steward.name === selected
-    );
-
     return (
         <div className={styles.div_SBCLeadership}>
 
@@ -270,17 +266,6 @@ export default function LeadershipCircle({
                     }}
                 />
             )}
-
-            <div className={styles.stewardInfo}>
-                {selectedSteward && (
-                    <NextImage
-                        src={selectedSteward.iconImg.trim()}
-                        alt={selectedSteward.name}
-                        width={500}
-                        height={500}
-                    />
-                )}
-            </div>
 
         </div>
     );

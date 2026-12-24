@@ -7,9 +7,21 @@
     position: relative;
     z-index: 2;
     margin: 0;
-    padding-top: 3vw;
+    padding-top: 1.5vw;
     font-family: 'Oxygen';
     font-size: clamp(15px, 4vw, 100px);
+}
+
+/* =========================
+   LEADERSHIP MAIN LAYOUT
+========================= */
+
+.div_leadershipStage {
+    position: relative;
+    width: 100%;
+    min-height: 48vw;
+    margin: 0;
+    padding: 0;
 }
 
 /* =========================
