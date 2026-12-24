@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import dynamic from "next/dynamic";
+import brickWall from "@/public/brickWall.png";
+import brickOutline from "@/public/brickOutlines.png";
 
 const LeadershipCircle = dynamic(
     () => import("@/components/leadership/leadershipCircle/leadershipCircle"),
@@ -81,10 +84,19 @@ export default function LeadershipNew() {
 
     return (
         <div className={styles.div_wrapper}>
-
-            <h1 className={styles.h1_leadership}>
-                Leadership Stewards
-            </h1>
+            
+            <div className={`div_row ${styles.div_leadershipHeader}`}>
+                <h1 className={styles.h1_leadership}>
+                    Leadership Stewards
+                </h1>
+                {/* <Image
+                        src={brickWall}
+                        className={styles.bo_events}
+                        alt="Brick wall"
+                        width={100}
+                        height={100}
+                    /> */}
+            </div>
 
             <div className={styles.div_leadershipStage}>
 

@@ -184,6 +184,8 @@ export default function StewardInfo({ steward }: Props) {
 
             </div>
 
+            <div id='greenSeperator'/>
+
             {/* =========================
                 IMAGE GALLERY
             ========================= */}
@@ -191,7 +193,7 @@ export default function StewardInfo({ steward }: Props) {
             {images.length > 0 && (
                 <div ref={galleryRef} className={styles.div_stewardGallery}>
 
-                    <h2>Moments & Memories</h2>
+                    <h2>A little Insight</h2>
 
                     <div className={styles.div_galleryCarousel}>
 
