@@ -5,6 +5,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import brickWall from "@/public/brickWall.png";
 import brickOutline from "@/public/brickOutlines.png";
+import type { Steward } from "@/components/leadership/stewardInfo/stewardInfo";
 
 const LeadershipCircle = dynamic(
     () => import("@/components/leadership/leadershipCircle/leadershipCircle"),
@@ -31,14 +32,14 @@ const StewardInfo = dynamic(
 
 import styles from "./leadership.module.css";
 
-type Steward = {
-    name: string;
-    role: string;
-    durationServed: string;
-    description: string;
-    iconImg: string;
-    images?: string[];
-};
+// type Steward = {
+//     name: string;
+//     role: string;
+//     durationServed: string;
+//     description: string;
+//     iconImg: string;
+//     images?: string[];
+// };
 
 export default function LeadershipNew() {
 
@@ -83,19 +84,47 @@ export default function LeadershipNew() {
     }
 
     return (
-        <div className={styles.div_wrapper}>
+        <div className={styles.div_lwrapper}>
             
-            <div className={`div_row ${styles.div_leadershipHeader}`}>
-                <h1 className={styles.h1_leadership}>
-                    Leadership Stewards
-                </h1>
-                {/* <Image
-                        src={brickWall}
-                        className={styles.bo_events}
-                        alt="Brick wall"
+            <div className={`div_column ${styles.div_leadershipHeader}`}>
+                <div className={`div_row ${styles.lheader}`}>
+                    <h1 className={styles.h1_leadership}>
+                        Leadership Stewards
+                    </h1>
+                </div>
+                
+                <div className={`div_column ${styles.vid_leader}`}>
+                    <p>A short description of what a Steward in our church means</p>
+                    <video
+                        playsInline
+                        controls
+                        className={styles.lvideo}
+                    >
+                        <source src="/leadership.mp4" type="video/mp4" />
+                    </video>
+                    <h2>Lets meet our leadership stewards!</h2>
+                </div>
+                <Image
+                        src={brickOutline}
+                        className={styles.bo_l1}
+                        alt="Brick outline"
                         width={100}
                         height={100}
-                    /> */}
+                    />
+                <Image
+                        src={brickOutline}
+                        className={styles.bo_l2}
+                        alt="Brick outline"
+                        width={100}
+                        height={100}
+                    />
+                <Image
+                        src={brickOutline}
+                        className={styles.bo_l3}
+                        alt="Brick outline"
+                        width={100}
+                        height={100}
+                    />
             </div>
 
             <div className={styles.div_leadershipStage}>

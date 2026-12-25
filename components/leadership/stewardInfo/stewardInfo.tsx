@@ -8,7 +8,7 @@ import StewardInfoPopup from "../stewardInfoPopup/stewardInfoPopup";
 
 import styles from "./stewardInfo.module.css";
 
-type Steward = {
+export type Steward = {
     id: number;
     name: string;
     role: string;
