@@ -1,0 +1,204 @@
+
+/* =========================
+   STEWARD INFORMATION
+========================= */
+
+.div_stewardInfo_mn {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+/* =========================
+   STEWARD PORTRAIT
+========================= */
+
+.div_stewardPortrait {
+    position: relative;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+}
+
+.img_stewardPortrait {
+    display: block;
+    width: 70%;
+    height: auto;
+    object-fit: contain;
+    padding-right: 5vw;
+}
+
+/* =========================
+   FLOATING INFORMATION BUTTONS
+========================= */
+
+.btn_stewardInfo {
+    position: absolute;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: clamp(38px, 3.5vw, 58px);
+    height: clamp(38px, 3.5vw, 58px);
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #FFFFFF;
+    color: #5A1717;
+
+    font-family: 'Martel Sans Bold';
+    font-size: clamp(25px, 2.2vw, 38px);
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+
+    z-index: 5;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn_stewardInfo:hover {
+    transform: translate(-50%, -50%) scale(1.12);
+    background: #5A1717;
+    color: #FFFFFF;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3);
+}
+
+.btn_stewardInfo:focus-visible {
+    outline: 3px solid #942636;
+    outline-offset: 4px;
+}
+
+/* =========================
+   STEWARD IMAGE GALLERY
+========================= */
+
+.div_stewardGallery {
+    position: relative;
+    width: 100%;
+    /* margin-left: calc(50% - 50vw); */
+    margin:0;
+    box-sizing: border-box;
+    padding: 1.5vw 0;
+    scroll-margin-top: 40px;
+}
+
+.div_stewardGallery h2 {
+    margin: 0 0 1vw;
+
+    text-align: center;
+
+    font-family: 'Martel Sans Bold';
+    font-size: clamp(22px, 2vw, 36px);
+
+    color: #5A1717;
+}
+
+/* =========================
+   CAROUSEL
+========================= */
+
+.div_galleryCarousel {
+    position: relative;
+
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.div_galleryViewport {
+    width: 94%;
+    overflow: hidden;
+
+    border-radius: 12px;
+}
+
+.div_galleryTrack {
+    display: flex;
+    width: 100%;
+
+    transition: transform 0.5s ease;
+}
+
+.div_gallerySlide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+}
+
+.img_gallery {
+    display: block;
+
+    width: 100%;
+    height: clamp(300px, 45vw, 650px);
+
+    object-fit: contain;
+    background: #222222;
+}
+
+/* =========================
+   CAROUSEL NAVIGATION
+========================= */
+
+.btn_galleryNav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: clamp(35px, 3.5vw, 52px);
+    height: clamp(35px, 3.5vw, 52px);
+
+    border: none;
+    border-radius: 50%;
+
+    background: #5A1717;
+    color: #FFFFFF;
+
+    font-size: clamp(15px, 1.5vw, 22px);
+
+    cursor: pointer;
+    z-index: 3;
+}
+
+.btn_galleryNav:hover {
+    background: #942636;
+}
+
+.btn_galleryPrev {
+    left: 1%;
+}
+
+.btn_galleryNext {
+    right: 1%;
+}
+
+/* =========================
+   IMAGE COUNTER
+========================= */
+
+.p_galleryCounter {
+    margin: 8px 0 0;
+    text-align: center;
+
+    font-family: 'Martel Sans Reg';
+    font-size: 14px;
+    color: #666666;
+}

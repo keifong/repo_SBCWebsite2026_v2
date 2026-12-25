@@ -5,7 +5,7 @@ import Link from "next/link";
 // import "./style_home.css";
 import styles from "./home.module.css";
 
-// import Footer from "@/components/footer";
+
 // import NavbarWhite from "@/components/navbarWhite";
 import HomeButton from "@/components/homeButton/homeButton";
 import Button from "@/components/button/button";
@@ -244,7 +244,7 @@ async function Home() {
                         </div>
                     </div>
                 </div>
-            </div>    
+            </div>   
         </>
     );
 }

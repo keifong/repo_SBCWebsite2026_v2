@@ -212,7 +212,7 @@ function Navbar() {
 
         <Link href="/home" className={styles.link_logo}>
           <Image
-            src="/churchLogo/sbc_logoWhite.png"
+            src="/churchLogo/sbc_logoBlack.png"
             alt="Singapore Baptist Church"
             width={200}
             height={60}
