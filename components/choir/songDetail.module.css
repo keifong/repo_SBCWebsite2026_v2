@@ -1,0 +1,202 @@
+.detail {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 24px 3vw 64px;
+}
+
+/* ------------- header ------------- */
+
+.header {
+    position: relative;
+    isolation: isolate;
+    flex-direction: column;
+    margin-bottom: -16px;
+}
+
+.detail > :not(.header) {
+    position: relative;
+    z-index: 1;
+}
+
+.brick {
+    position: fixed;
+    top: 40px;
+    right: 0;
+    z-index: -10;
+    width: clamp(120px, 25vw, 350px);
+    height: auto;
+    pointer-events: none;
+}
+
+.topic {
+    margin: 0;
+    font-family: 'Martel Sans Bold';
+    font-size: clamp(13px, 2vw, 30px);
+    /* letter-spacing: 0.14em; */
+    text-transform: uppercase;
+    color: #942636;
+}
+
+.title {
+    margin: 0;
+    font-family: 'Martel Sans Bold';
+    font-size: clamp(30px, 3.6vw, 60px);
+    line-height: 1.1;
+    color: #5A1717;
+}
+
+.composer {
+    margin: 0;
+    font-family: 'Martel Sans Reg';
+    font-size: clamp(16px, 1.3vw, 22px);
+    color: #5A1717;
+}
+
+.metaRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.pill {
+    padding: 1vw 2vw;
+    background: #942636;
+    border-radius: 999px;
+    font-family: 'Martel Sans Reg';
+    font-size: clamp(13px, 1vw, 16px);
+    color: #FFFFFF;
+}
+
+.description {
+    margin: 0;
+    font-family: 'Martel Sans Reg';
+    font-size: clamp(16px, 1.2vw, 20px);
+    line-height: 1.3;
+    color: #333333;
+}
+
+/* ------------- video ------------- */
+
+.videoWrap {
+    width: min(100%, 142vh);       /* as wide as possible, but never taller than 80% of the screen */
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    overflow: hidden;
+    background: #000000;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
+}
+
+.videoWrap iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.unavailable {
+    margin: 0;
+    padding: 24px;
+    font-family: 'Martel Sans Reg';
+    text-align: center;
+    color: #FFFFFF;
+}
+
+/* ------------- lyrics + photos ------------- */
+
+.sectionTitle {
+    margin: 0;
+    padding-left: 12px;
+    font-family: 'Martel Sans Bold';
+    font-size: clamp(20px, 1.8vw, 30px);
+    color: #5A1717;
+}
+
+.lyricsSection {
+    margin-top: -12px;
+}
+
+.lyrics {
+    max-height: calc(100vh - var(--top, 5vw) - 100px);
+    max-height: calc(100dvh - var(--top, 5vw) - 100px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 2vw;
+    background: #FBF4F5;
+    border-radius: 12px;
+    font-family: 'Martel Sans Reg';
+    font-size: clamp(16px, 1.2vw, 20px);
+    line-height: 1.8;
+    white-space: pre-line;
+    color: #333333;
+}
+
+.viewport {
+    position: relative;
+    overflow: hidden;
+    background: #222222;
+    border-radius: 12px;
+}
+
+.track {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.slide {
+    position: relative;
+    flex: 0 0 100%;
+    height: clamp(280px, 38vw, 560px);
+}
+
+.slideImg {
+    object-fit: contain;
+}
+
+.nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    transform: translateY(-50%);
+    background: rgba(90, 23, 23, 0.9);
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.nav:hover {
+    background: #942636;
+}
+
+.prev { left: 12px; }
+.next { right: 12px; }
+
+.counter {
+    margin: 8px 0 0;
+    font-family: 'Martel Sans Reg';
+    font-size: 14px;
+    text-align: center;
+    color: #666666;
+}
+
+@media (max-width: 768px) {
+    .track { transition: none; }
+
+    .lyrics {
+        max-height: 65dvh;     /* leaves some page showing so you can still scroll the page on a phone */
+        padding: 1vw;
+    }
+
+    .brick {
+      width:45vw;
+  }
+}

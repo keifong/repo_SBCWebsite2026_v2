@@ -32,15 +32,6 @@ const StewardInfo = dynamic(
 
 import styles from "./leadership.module.css";
 
-// type Steward = {
-//     name: string;
-//     role: string;
-//     durationServed: string;
-//     description: string;
-//     iconImg: string;
-//     images?: string[];
-// };
-
 export default function LeadershipNew() {
 
     const [selected, setSelected] = useState("Mike Yu");

@@ -243,6 +243,7 @@ function Navbar() {
           </h4>
 
           <Link href="/events" className={styles.link_btn}>Events</Link>
+          <Link href="/choir" className={styles.link_btn}>Choir</Link>
           <Link href="/aboutUs" className={styles.link_btn}>About Us</Link>
           <Link href="/contactUs" className={styles.link_btn}>Contact Us</Link>
           <Link href="/leadership" className={styles.link_btn}>Leadership</Link>
@@ -308,6 +309,7 @@ function Navbar() {
         </div>
 
         <Link href="/events" tabIndex={open ? 0 : -1}>Events</Link>
+        <Link href="/choir" tabIndex={open ? 0 : -1}>Choir</Link>
         <Link href="/aboutUs" tabIndex={open ? 0 : -1}>About Us</Link>
         <Link href="/contactUs" tabIndex={open ? 0 : -1}>Contact Us</Link>
         <Link href="/leadership" tabIndex={open ? 0 : -1}>Leadership</Link>

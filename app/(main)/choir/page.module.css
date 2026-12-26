@@ -1,0 +1,117 @@
+.layout {
+    --top: 5vw;                                   /* clears the fixed navbar; the controls panel reads this too */
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);   /* the 30 / 70 split */
+    align-items: start;
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding-top: var(--top);
+}
+
+.left {
+    position: sticky;
+    top: var(--top);
+    align-self: start;
+    min-width: 0;
+    height: calc(100vh - var(--top));
+    height: calc(100dvh - var(--top));   /* same, but follows mobile browser bars where supported */
+    box-sizing: border-box;
+    padding-bottom: 12px;
+}
+
+.right {
+    min-width: 0;
+}
+
+.status {
+    margin: 0;
+    padding: 4vw;
+    font-family: 'Martel Sans Reg';
+    font-size: 18px;
+    text-align: center;
+    color: #5A1717;
+}
+
+/* --------------------------------- */
+
+/* the mobile-only pieces are hidden on desktop */
+.mobileToggle,
+.backdrop {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mobileToggle {
+        position: fixed;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 18px;
+        background: #5A1717;
+        color: #FFFFFF;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 999px;
+        font-family: 'Martel Sans Bold';
+        font-size: 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+    }
+
+    .chevron {
+        transition: transform 0.2s ease;
+    }
+
+    .chevronOpen {
+        transform: rotate(180deg);
+    }
+
+    .backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 9997;
+        background: rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+    }
+
+    .backdropOn {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* the controls become a panel that drops down from under the navbar */
+    .left {
+        position: fixed;
+        top: var(--top);
+        left: 0;
+        right: 0;
+        z-index: 9998;
+        height: auto;
+        padding: 0 0 12px;
+        transform: translateY(calc(-100% - 56px));   /* parked above the screen */
+        visibility: hidden;                          /* also keeps it out of the tab order while closed */
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
+    }
+
+    .leftOpen {
+        transform: translateY(0);
+        visibility: visible;
+        transition-delay: 0s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .left, .backdrop, .chevron { transition: none; }
+}
