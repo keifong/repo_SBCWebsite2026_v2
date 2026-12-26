@@ -1,0 +1,45 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    text-align: left;
+    background: #FFFFFF;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid transparent;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.2);
+}
+
+.selected {
+    background: #FFF1F3;
+}
+
+.topic {
+    font-family: 'Martel Sans Bold';
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #942636;
+}
+
+.name {
+    font-family: 'Martel Sans Bold';
+    font-size: clamp(16px, 1.2vw, 20px);
+    line-height: 1.25;
+    color: #5A1717;
+}
+
+.meta {
+    font-family: 'Martel Sans Reg';
+    font-size: 14px;
+    color: #666666;
+}

@@ -116,11 +116,16 @@ async function Home() {
                                     />
                                 </Link>
 
+                                <Link
+                                    href="/choir"
+                                    className="link_btn"
+                                >
                                     <HomeButton
                                         image={ChoirBtn}
                                         title="Choir"
                                         subText="Learn More"
                                     />
+                                </Link>
 
                                 <Link
                                     href="/events"
